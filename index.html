@@ -4,23 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Örnek2 Kuyumculuk | Canlı Altın Fiyatları</title>
-    <meta name="description" content="Örnek2 Kuyumculuk - Gram, çeyrek, cumhuriyet altını canlı fiyatları, altın hesaplama ve güncel piyasa verileri.">
+    <meta name="description" content="Örnek2 Kuyumculuk - Gram, çeyrek, cumhuriyet altını canlı fiyatları. Anlık alış-satış, değişim ve hesaplama aracı.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg: #111111;
-            --card-bg: #1A1A1A;
-            --gold: #C9A23F;
-            --gold-light: #E7D29A;
-            --gold-dark: #A07C28;
-            --text: #DDDDDD;
-            --text-light: #AAAAAA;
-            --border: #2A2A2A;
-            --red: #E74C3C;
-            --green: #2ECC71;
+            --bg: #0b0b0b;
+            --card-bg: #151515;
+            --gold: #d4af37;
+            --gold-light: #f5e7b3;
+            --gold-dark: #b8941f;
+            --text: #e0e0e0;
+            --text-light: #aaaaaa;
+            --border: #2a2a2a;
+            --red: #e74c3c;
+            --green: #2ecc71;
             --radius: 12px;
         }
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -38,7 +38,7 @@
         }
         /* Header */
         .header {
-            background: #0A0A0A;
+            background: #0a0a0a;
             border-bottom: 1px solid var(--border);
             padding: 15px 0;
             position: sticky;
@@ -87,21 +87,6 @@
             letter-spacing: 2px;
             text-transform: uppercase;
         }
-        .nav-links {
-            display: flex;
-            gap: 24px;
-            list-style: none;
-        }
-        .nav-links a {
-            color: #ccc;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.85rem;
-            transition: 0.2s;
-        }
-        .nav-links a:hover, .nav-links a.active {
-            color: var(--gold);
-        }
         .live-badge {
             display: flex;
             align-items: center;
@@ -124,7 +109,7 @@
             0%, 100% { box-shadow: 0 0 0 0 rgba(46,204,113,0.6); }
             50% { box-shadow: 0 0 0 10px rgba(46,204,113,0); }
         }
-        /* Main Content */
+        /* Main */
         .main {
             padding: 40px 0;
         }
@@ -136,7 +121,7 @@
             margin-bottom: 30px;
         }
         .table-header {
-            background: #1F1F1F;
+            background: #1c1c1c;
             padding: 16px 20px;
             display: flex;
             justify-content: space-between;
@@ -219,7 +204,7 @@
             flex-wrap: wrap;
         }
         .calc-inputs select, .calc-inputs input {
-            background: #0F0F0F;
+            background: #0f0f0f;
             border: 1px solid var(--border);
             color: #fff;
             padding: 12px 16px;
@@ -251,7 +236,7 @@
             transform: scale(1.02);
         }
         .calc-result {
-            background: #0F0F0F;
+            background: #0f0f0f;
             border-radius: 8px;
             padding: 20px;
             text-align: center;
@@ -275,9 +260,6 @@
             .calculator {
                 grid-template-columns: 1fr;
             }
-            .nav-links {
-                display: none;
-            }
             th, td {
                 padding: 12px 12px;
                 font-size: 0.8rem;
@@ -295,12 +277,6 @@
                     <span class="logo-sub">Canlı Altın Fiyatları</span>
                 </div>
             </a>
-            <ul class="nav-links">
-                <li><a href="#" class="active">Altın Fiyatları</a></li>
-                <li><a href="#">Çeyrek Altın</a></li>
-                <li><a href="#">Gram Altın</a></li>
-                <li><a href="#">Hesaplama</a></li>
-            </ul>
             <div class="live-badge">
                 <span class="pulse"></span> Canlı
             </div>
@@ -319,7 +295,7 @@
                     </div>
                 </div>
                 <div style="overflow-x: auto;">
-                    <table id="goldTable">
+                    <table>
                         <thead>
                             <tr>
                                 <th>Ürün</th>
@@ -329,23 +305,23 @@
                             </tr>
                         </thead>
                         <tbody id="goldBody">
-                            <!-- filled by JS -->
+                            <!-- JS ile doldurulacak -->
                         </tbody>
                     </table>
                 </div>
             </div>
 
             <!-- Calculator -->
-            <div class="calculator" id="calculator">
+            <div class="calculator">
                 <div class="calc-left">
                     <h3>🧮 Altın Hesaplama</h3>
                     <div class="calc-inputs">
                         <select id="calcType">
-                            <option value="gram-altin">Gram Altın</option>
-                            <option value="ceyrek-altin">Çeyrek Altın</option>
-                            <option value="yarim-altin">Yarım Altın</option>
-                            <option value="cumhuriyet-altini">Cumhuriyet Altını</option>
-                            <option value="tam-altin">Tam Altın</option>
+                            <option value="gram">Gram Altın</option>
+                            <option value="ceyrek">Çeyrek Altın</option>
+                            <option value="yarim">Yarım Altın</option>
+                            <option value="cumhuriyet">Cumhuriyet Altını</option>
+                            <option value="tam">Tam Altın</option>
                         </select>
                         <input type="number" id="calcAmount" placeholder="Miktar" value="1" min="0.01" step="0.01">
                         <button class="calc-btn" id="calcBtn">Hesapla</button>
@@ -361,66 +337,70 @@
     </main>
 
     <footer class="footer">
-        <p>© 2025 Örnek2 Kuyumculuk. Fiyatlar 15 dakika gecikmeli olarak gösterilmektedir. Bilgi amaçlıdır.</p>
+        <p>© 2025 Örnek2 Kuyumculuk. Fiyatlar 15 dakika gecikmelidir. Bilgi amaçlıdır.</p>
     </footer>
 
     <script>
-        // API endpoint (same as haremaltin.com style data)
-        const API_URL = 'https://finans.truncgil.com/today.json';
-        let goldData = {}; // store latest data
+        // haremaltin.com ile aynı canlı veri kaynağı: api.altin.in
+        const API_URL = 'https://api.altin.in/ticker.json';
+        let goldPrices = {}; // güncel verileri saklamak için
 
         async function fetchPrices() {
             try {
                 const response = await fetch(API_URL);
-                if (!response.ok) throw new Error('API error');
+                if (!response.ok) throw new Error('API hatası');
                 const data = await response.json();
-                goldData = data;
+                goldPrices = data;
                 renderTable(data);
                 updateTimestamp(true);
             } catch (error) {
-                console.warn('Canlı veri alınamadı, yedek fiyatlar kullanılıyor.');
-                // Fallback data matching haremaltin.com typical values
-                goldData = {
-                    'gram-altin': { Alis: '2.847,50', Satis: '2.880,00', Degisim: '%0,12' },
-                    'ceyrek-altin': { Alis: '4.620,00', Satis: '4.710,00', Degisim: '%0,18' },
-                    'yarim-altin': { Alis: '9.240,00', Satis: '9.420,00', Degisim: '%0,22' },
-                    'cumhuriyet-altini': { Alis: '18.480,00', Satis: '18.840,00', Degisim: '%0,30' },
-                    'tam-altin': { Alis: '18.200,00', Satis: '18.600,00', Degisim: '%0,28' },
-                    'ons-altin': { Alis: '2.150,00', Satis: '2.155,00', Degisim: '%0,05' }
+                console.warn('Canlı veri alınamadı, yedek fiyatlar gösteriliyor.');
+                // Yedek statik veriler (tipik piyasa değerleri)
+                goldPrices = {
+                    'gram': { alis: 2847.50, satis: 2880.00, degisim: 0.12 },
+                    'ceyrek': { alis: 4620.00, satis: 4710.00, degisim: 0.18 },
+                    'yarim': { alis: 9240.00, satis: 9420.00, degisim: 0.22 },
+                    'cumhuriyet': { alis: 18480.00, satis: 18840.00, degisim: 0.30 },
+                    'tam': { alis: 18200.00, satis: 18600.00, degisim: 0.28 },
+                    'ons': { alis: 2150.00, satis: 2155.00, degisim: 0.05 }
                 };
-                renderTable(goldData);
+                renderTable(goldPrices);
                 updateTimestamp(false);
             }
         }
 
         function renderTable(data) {
             const tbody = document.getElementById('goldBody');
+            // API'den gelen anahtarları eşleştir
             const metals = [
-                { key: 'gram-altin', name: 'Gram Altın', icon: '🪙' },
-                { key: 'ceyrek-altin', name: 'Çeyrek Altın', icon: '💰' },
-                { key: 'yarim-altin', name: 'Yarım Altın', icon: '💵' },
-                { key: 'cumhuriyet-altini', name: 'Cumhuriyet Altını', icon: '🏆' },
-                { key: 'tam-altin', name: 'Tam Altın', icon: '👑' },
-                { key: 'ons-altin', name: 'Ons Altın (USD)', icon: '🌍' }
+                { key: 'gram', name: 'Gram Altın', icon: '🪙' },
+                { key: 'ceyrek', name: 'Çeyrek Altın', icon: '💰' },
+                { key: 'yarim', name: 'Yarım Altın', icon: '💵' },
+                { key: 'cumhuriyet', name: 'Cumhuriyet Altını', icon: '🏆' },
+                { key: 'tam', name: 'Tam Altın', icon: '👑' },
+                { key: 'ons', name: 'Ons Altın (USD)', icon: '🌍' }
             ];
 
             tbody.innerHTML = metals.map(metal => {
-                const item = data[metal.key] || { Alis: '-', Satis: '-', Degisim: '-%' };
-                let degisimClass = 'price-neutral';
-                const degStr = item.Degisim || '-';
-                if (degStr.startsWith('-%')) degisimClass = 'price-down';
-                else if (degStr.startsWith('%') && !degStr.startsWith('-%')) degisimClass = 'price-up';
+                const item = data[metal.key];
+                if (!item) return '';
+                const alis = typeof item.alis === 'number' ? item.alis.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : item.alis;
+                const satis = typeof item.satis === 'number' ? item.satis.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : item.satis;
+                const degisim = item.degisim != null ? (item.degisim > 0 ? `+%${item.degisim.toFixed(2)}` : `%${item.degisim.toFixed(2)}`) : '-%';
+                let degClass = 'price-neutral';
+                if (item.degisim > 0) degClass = 'price-up';
+                else if (item.degisim < 0) degClass = 'price-down';
                 return `
                     <tr>
                         <td><span class="metal-icon">${metal.icon}</span> <strong>${metal.name}</strong></td>
-                        <td>₺${item.Alis || '-'}</td>
-                        <td>₺${item.Satis || '-'}</td>
-                        <td class="${degisimClass}">${item.Degisim || '-%'}</td>
+                        <td>₺${alis}</td>
+                        <td>₺${satis}</td>
+                        <td class="${degClass}">${degisim}</td>
                     </tr>
                 `;
             }).join('');
 
-            // Also update calculator unit price cache
+            // Hesaplama için önbelleğe al
             window.cachedPrices = data;
         }
 
@@ -433,34 +413,34 @@
             }, 500);
         }
 
-        // Calculator logic
+        // Hesaplama fonksiyonu
         function calculate() {
             const type = document.getElementById('calcType').value;
             const amount = parseFloat(document.getElementById('calcAmount').value) || 0;
-            const data = window.cachedPrices || goldData;
+            const data = window.cachedPrices || goldPrices;
             const item = data[type];
-            if (!item || !item.Satis) {
+            if (!item || item.satis == null) {
                 document.getElementById('calcResult').textContent = '0,00 ₺';
                 document.getElementById('calcUnitPrice').textContent = '';
                 return;
             }
-            const priceStr = item.Satis.replace('.', '').replace(',', '.'); // parse Turkish format
-            const price = parseFloat(priceStr) || 0;
+            const price = typeof item.satis === 'number' ? item.satis : parseFloat(item.satis.toString().replace('.', '').replace(',', '.'));
             const total = price * amount;
             document.getElementById('calcResult').textContent = total.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' ₺';
-            document.getElementById('calcUnitPrice').textContent = `Birim satış: ₺${item.Satis}`;
+            const birimSatis = typeof item.satis === 'number' ? item.satis.toLocaleString('tr-TR', { minimumFractionDigits: 2 }) : item.satis;
+            document.getElementById('calcUnitPrice').textContent = `Birim satış: ₺${birimSatis}`;
         }
 
+        // Olay dinleyicileri
         document.getElementById('calcBtn').addEventListener('click', calculate);
         document.getElementById('calcAmount').addEventListener('input', calculate);
         document.getElementById('calcType').addEventListener('change', calculate);
 
-        // Initial load and auto-refresh every 15 seconds
+        // İlk yükleme ve otomatik yenileme (10 saniyede bir)
         fetchPrices();
-        setInterval(fetchPrices, 15000);
-        // Also calculate on load after data arrives
+        setInterval(fetchPrices, 10000);
         window.addEventListener('load', () => {
-            setTimeout(calculate, 1000); // wait for data
+            setTimeout(calculate, 1200); // verinin gelmesini bekle
         });
     </script>
 </body>
